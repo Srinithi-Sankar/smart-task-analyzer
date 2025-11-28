@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Google Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+  <header class="header">
+    <h1>Smart Task Analyzer</h1>
+    <p>Plan smarter. Prioritize effectively. Execute better.</p>
+  </header>
+
+  <main class="container">
+    <div class="card input-card">
+      <div class="input-row">
+        <input id="title" placeholder="Task title" class="input">
+        <input id="due_date" type="date" class="input">
+        <input id="hours" type="number" placeholder="Hours" class="input small">
+        <input id="importance" type="number" placeholder="Imp (1-10)" class="input small">
+        <button id="addBtn" class="btn primary">Add</button>
+      </div>
+
+      <textarea id="bulk" placeholder="Paste JSON array of tasks here..." class="textarea"></textarea>
+
+      <div class="btn-row">
+        <button id="loadBulk" class="btn">Load Bulk JSON</button>
+        <button id="clearList" class="btn danger">Clear</button>
+      </div>
+
+      <div class="strategy">
+        <label>Strategy:</label>
+        <select id="strategy" class="dropdown">
+          <option>Smart Balance</option>
+          <option>High Impact</option>
+          <option>Urgent First</option>
+        </select>
+        <button id="analyzeBtn" class="btn analyze">Analyze Tasks</button>
+        <span id="loading" class="loading">⏳ Analyzing...</span>
+      </div>
+    </div>
+
+    <div id="localList" class="local-list"></div>
+
+    <section class="results-section">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </section>
+    <h2 style="margin-top:40px;">Task History</h2>
+<div id="history"></div>
+
+
+    <footer class="footer">
+      <p>Tip: Use “Load Bulk JSON” to test multiple tasks instantly.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
